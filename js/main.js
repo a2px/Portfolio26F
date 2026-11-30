@@ -300,3 +300,38 @@
     draw();
   });
 })();
+
+// Bubble pop on clicks (Ashley 2026-11-30). The sound is generated on the spot with the
+// browser's audio engine, so there is no sound file to download and page loading is unaffected:
+// a ~60ms rounded pop whose pitch rises from about 340 to 680Hz, with no noise.
+(function () {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  const CLICKABLE = 'a, button, summary, label, [role="button"], .strip, .cs-nav__link';
+  let ctx = null;
+  function pop() {
+    if (!ctx) ctx = new AC();
+    if (ctx.state === 'suspended') ctx.resume();
+    const t = ctx.currentTime + 0.005;
+    const out = ctx.createGain();
+    out.gain.setValueAtTime(0.0001, t);
+    out.gain.exponentialRampToValueAtTime(0.16, t + 0.004);
+    out.gain.exponentialRampToValueAtTime(0.0001, t + 0.065);
+    out.connect(ctx.destination);
+    [[1, 1], [2, 0.18]].forEach(([mult, level]) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(340 * mult, t);
+      osc.frequency.exponentialRampToValueAtTime(680 * mult, t + 0.045);
+      g.gain.value = level;
+      osc.connect(g).connect(out);
+      osc.start(t);
+      osc.stop(t + 0.08);
+    });
+  }
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || !e.target.closest(CLICKABLE)) return;
+    try { pop(); } catch (_) { /* sound is a nicety; never block the click */ }
+  }, { passive: true });
+})();

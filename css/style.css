@@ -12,6 +12,9 @@
 @font-face { font-family: 'PP Frama Text'; src: url('../fonts/PPFramaText-RegularItalic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
 
 :root {
+  /* Type scale (Ashley 2026-11-30): H1 page titles keep their own sizes; everything else uses these */
+  --fs-h2: clamp(30px, 3vw, 42px); --fs-h3: clamp(21px, 1.8vw, 26px); --fs-h4: clamp(19px, 1.5vw, 22px);
+  --fs-t1: clamp(17px, 1.4vw, 20px); --fs-t2: 17px; --fs-t3: 15px; --fs-t4: 13px;
   /* Palette: neutrals + four colours */
   --paper: #FAFAF7;
   --line: #E7E7E1;
@@ -67,14 +70,14 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   padding: 20px clamp(20px, 3.6vw, 48px);
 }
-.nav__name { display: inline-flex; align-items: center; gap: 8px; justify-self: start; font-size: 21px; letter-spacing: 0; }
+.nav__name { display: inline-flex; align-items: center; gap: 8px; justify-self: start; font-size: var(--fs-h4); letter-spacing: 0; }
 .nav__star { width: 22px; height: 22px; flex: none; object-fit: contain; }
 .nav__tabs {
   display: flex; gap: 4px; padding: 4px;
   background: var(--grey-1); border-radius: 999px;
 }
 .nav__tab {
-  padding: 10px 24px; border-radius: 999px; font-size: 14px; color: var(--ink-2);
+  padding: 10px 24px; border-radius: 999px; font-size: var(--fs-t3); color: var(--ink-2);
   transition: background .2s ease, color .2s ease;
 }
 .nav__tab:hover { color: var(--ink); }
@@ -108,7 +111,7 @@ a { color: inherit; text-decoration: none; }
   justify-self: end;
   display: inline-flex; align-items: center; gap: 14px;
   padding: 5px 5px 5px 20px; border-radius: 999px;
-  font-size: 14px;
+  font-size: var(--fs-t3);
 }
 .nav__cta-icon {
   display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
@@ -311,7 +314,7 @@ a { color: inherit; text-decoration: none; }
 }
 .strip[data-open] .strip__vt { opacity: 0; }
 .strip__vtitle {
-  font-size: clamp(20px, 2vw, 28px); letter-spacing: 0; white-space: nowrap; line-height: 1;
+  font-size: clamp(20px, 1.8vw, 26px); letter-spacing: -.01em; white-space: nowrap; line-height: 1;
   writing-mode: vertical-rl; transform: rotate(180deg);
   transition: transform .5s var(--out);
 }
@@ -366,11 +369,11 @@ a { color: inherit; text-decoration: none; }
   font-size: clamp(38px, 4vw, 56px); letter-spacing: -.01em; line-height: 1;
   text-wrap: balance;
 }
-.strip__desc { margin: 0 0 24px; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.45; color: var(--ink-2); max-width: 30ch; }
+.strip__desc { margin: 0 0 24px; font-size: var(--fs-t1); line-height: 1.45; color: var(--ink-2); max-width: 30ch; }
 
 
 /* Client logos on the intro card: square blocks that wrap to the column width */
-.logos__label { margin: 0 0 10px; font-size: 14px; font-style: italic; color: var(--ink-2); }
+.logos__label { margin: 0 0 10px; font-size: var(--fs-t3); font-style: italic; color: var(--ink-2); }
 .logos__grid { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
 .logo {
   width: 64px; height: 64px; flex: none; border-radius: 14px; overflow: hidden;
@@ -382,7 +385,7 @@ a { color: inherit; text-decoration: none; }
   pointer-events: auto;
   display: inline-flex; align-items: center; gap: 28px;
   min-height: 52px; padding: 0 20px 0 24px; border-radius: 999px;
-  background: var(--ink); color: var(--paper); font-size: 16px; white-space: nowrap;
+  background: var(--ink); color: var(--paper); font-size: var(--fs-t2); white-space: nowrap;
   box-shadow: 0 10px 24px -14px rgba(20,20,20,.55);
   position: relative; isolation: isolate;
   transition: color .25s ease;
@@ -503,10 +506,10 @@ a { color: inherit; text-decoration: none; }
   background: var(--mist);
 }
 .about__bio { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 0; }
-.about__label { margin: 0 0 16px; font-size: 14px; font-style: italic; color: var(--body); }
+.about__label { margin: 0 0 16px; font-size: var(--fs-t3); font-style: italic; color: var(--body); }
 .about__lead {
   margin: 0 0 28px; font-family: "PP Frama", system-ui, sans-serif; font-weight: 400;
-  font-size: clamp(30px, 3vw, 44px); line-height: 1.12; letter-spacing: -.01em; max-width: 24ch;
+  font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -.01em; max-width: 24ch;
 }
 .about__text { margin: 0 0 16px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--body); max-width: 44ch; }
 .about__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
@@ -531,11 +534,11 @@ a { color: inherit; text-decoration: none; }
   margin-top: 72px; padding: 0 var(--pad);
 }
 .exp__intro { display: flex; flex-direction: column; align-items: flex-start; }
-.exp__blurb { margin: 0 0 24px; font-family: "PP Frama", system-ui, sans-serif; font-weight: 400; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; max-width: 16ch; }
+.exp__blurb { margin: 0 0 24px; font-family: "PP Frama", system-ui, sans-serif; font-weight: 400; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.01em; max-width: 16ch; }
 .exp__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .exp__row {
-  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 128px; gap: 16px; align-items: baseline;
-  padding: 22px 0; border-bottom: 1px solid var(--line); font-size: 18px;
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 16px; align-items: baseline;
+  padding: 22px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-t1);
 }
 a.exp__company {
   justify-self: start; color: var(--cobalt); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
@@ -545,7 +548,7 @@ a.exp__company {
 a.exp__company:hover { color: var(--ink); text-decoration-color: var(--ink); }
 a.exp__company:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
 .exp__role { color: var(--body); }
-.exp__date { color: var(--body); font-variant-numeric: tabular-nums; text-align: right; }
+.exp__date { color: var(--body); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 
 @media (max-width: 760px) {
   .about { padding: 16px 16px 64px; --pad: 22px; }
@@ -582,7 +585,7 @@ a.exp__company:focus-visible { outline: 2px solid var(--cobalt); outline-offset:
   margin: 0 0 16px; font-family: "PP Frama", system-ui, sans-serif; font-weight: 400;
   font-size: clamp(40px, 4.6vw, 64px); line-height: 1; letter-spacing: -.01em;
 }
-.case__desc { margin: 0; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.45; color: var(--body); max-width: 34ch; }
+.case__desc { margin: 0; font-size: var(--fs-t1); line-height: 1.45; color: var(--body); max-width: 34ch; }
 .case__frame {
   align-self: end; margin-top: 12%; height: 88%;
   border: 2px solid var(--ink); border-right: 0; border-bottom: 0; border-radius: 22px 0 0 0;
@@ -595,7 +598,7 @@ a.exp__company:focus-visible { outline: 2px solid var(--cobalt); outline-offset:
 .ba__item { margin: 0; padding: var(--pad); border-radius: 28px; background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 24px; }
 .ba__media { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #F3F3F3; aspect-ratio: 3 / 4; }
 .ba__media video { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; display: block; }
-.ba__label { margin: 0 0 8px; font-size: 14px; font-style: italic; color: var(--body); }
+.ba__label { margin: 0 0 8px; font-size: var(--fs-t3); font-style: italic; color: var(--body); }
 .ba__text { margin: 0; font-size: 18px; line-height: 1.5; }
 .ba__list { margin: 0; padding: 0; list-style: none; font-size: 18px; line-height: 1.5; }
 .ba__list li { padding: 8px 0; border-bottom: 1px solid var(--line); }
@@ -630,7 +633,7 @@ a.exp__company:focus-visible { outline: 2px solid var(--cobalt); outline-offset:
 }
 .play__media img, .play__media video, .play__soon { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .6s var(--out); }
 .play__meta { margin: 0 0 10px; font-size: 15px; font-style: italic; color: var(--body); }
-.play__title { margin: 0 0 10px; font-family: "PP Frama", system-ui, sans-serif; font-weight: 400; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -.01em; }
+.play__title { margin: 0 0 10px; font-family: "PP Frama", system-ui, sans-serif; font-weight: 400; font-size: var(--fs-h3); line-height: 1.1; letter-spacing: -.01em; }
 .play__desc { margin: 0; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--body); max-width: 46ch; }
 /* Linked cards: arrow circle appears and the image eases in on hover */
 .play__go {
@@ -673,7 +676,7 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 /* Wide screens: three columns */
 @media (min-width: 1056px) {
   .play__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 32px; }
-  .play__title { font-size: clamp(24px, 1.9vw, 30px); }
+  .play__title { font-size: var(--fs-h3); }
   .play__desc { font-size: 17px; }
 }
 @media (max-width: 760px) {
@@ -693,8 +696,8 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 .cs-hero__right p { margin: 0 0 24px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--body); max-width: 46ch; }
 .cs-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 48px 0 40px; }
 .cs-meta div { padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
-.cs-meta dt { font-size: 14px; font-style: italic; color: var(--body); margin-bottom: 6px; }
-.cs-meta dd { margin: 0; font-size: 16px; line-height: 1.45; }
+.cs-meta dt { font-size: var(--fs-t3); font-style: italic; color: var(--body); margin-bottom: 6px; }
+.cs-meta dd { margin: 0; font-size: var(--fs-t2); line-height: 1.45; }
 .cs-bleed { margin: 0; background: var(--cs-tint, var(--mist)); }
 .cs-bleed img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: cover; object-position: top center; }
 
@@ -711,11 +714,11 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 .cs-sections { max-width: 820px; }
 .cs-section { padding-bottom: clamp(48px, 7vh, 88px); scroll-margin-top: 24px; }
 .cs-section h2 { margin: 0 0 8px; font-family: "PP Frama", system-ui, sans-serif; font-weight: 400; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.05; letter-spacing: -.01em; }
-.cs-section h3 { margin: 0 0 18px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.35; color: var(--body); font-weight: 400; }
+.cs-section h3 { margin: 0 0 18px; font-family: "PP Frama", system-ui, sans-serif; font-size: var(--fs-h4); line-height: 1.25; color: var(--ink); font-weight: 400; }
 .cs-section h3:not(:first-of-type) { margin-top: 40px; color: var(--ink); }
-.cs-section h4 { margin: 0 0 10px; font-family: "PP Frama", system-ui, sans-serif; font-weight: 400; font-size: 24px; line-height: 1.15; }
+.cs-section h4 { margin: 0 0 10px; font-family: "PP Frama", system-ui, sans-serif; font-weight: 400; font-size: var(--fs-h4); line-height: 1.2; }
 .cs-section p, .cs-list { font-size: 17px; line-height: 1.6; margin: 0 0 16px; }
-.cs-section strong { font-weight: 700; font-synthesis: weight; }
+.cs-section strong { font-weight: 700; font-synthesis: weight; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .cs-list { padding-left: 0; list-style: none; }
 .cs-list li { margin-bottom: 12px; }
 .cs-list--plain li { padding-left: 18px; position: relative; margin-bottom: 6px; }
@@ -725,10 +728,10 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 .cs-fig { margin: 24px 0 28px; }
 .cs-split .cs-fig { margin: 0; }
 .cs-fig img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); background: #fff; }
-.cs-fig figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--body); }
+.cs-fig figcaption { margin-top: 10px; font-size: var(--fs-t3); line-height: 1.5; color: var(--body); }
 .cs-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 20px; }
 .cs-card { padding: 22px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
-.cs-card p { margin: 0; font-size: 16px; color: var(--body); }
+.cs-card p { margin: 0; font-size: var(--fs-t2); color: var(--body); }
 .cs-quote { margin: 8px 0 24px; padding: 22px 24px; border-radius: 18px; background: var(--cs-tint, var(--mist)); font-size: 17px; line-height: 1.6; }
 .cs-cards .cs-quote { margin: 0; }
 .cs-step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; padding: 28px 0; border-top: 1px solid var(--line); }
@@ -737,20 +740,20 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 .cs-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 8px 0 24px; }
 .cs-stats div { padding: 22px; border-radius: 18px; background: var(--cs-tint, var(--mist)); }
 .cs-stats p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--body); }
-.cs-stats .cs-stats__num { font-family: "PP Frama", system-ui, sans-serif; font-size: clamp(34px, 3.4vw, 48px); line-height: 1; color: var(--ink); margin-bottom: 10px; }
+.cs-stats .cs-stats__num { font-family: "PP Frama", system-ui, sans-serif; font-size: var(--fs-h2); line-height: 1; letter-spacing: -.01em; color: var(--ink); margin-bottom: 10px; }
 
 /* Previous / next case study */
 .cs-more { padding-top: 64px; padding-bottom: 112px; border-top: 1px solid var(--line); margin-top: 8px; }
 .cs-more__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 40px; }
-.cs-more__h { margin: 0; font-family: "PP Frama", system-ui, sans-serif; font-weight: 400; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.1; letter-spacing: -0.01em; }
-.cs-more__all { font-size: clamp(17px, 1.5vw, 22px); color: var(--ink); }
+.cs-more__h { margin: 0; font-family: "PP Frama", system-ui, sans-serif; font-weight: 400; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.01em; }
+.cs-more__all { font-size: var(--fs-t1); color: var(--ink); }
 .cs-more__all:hover { color: var(--cobalt); }
 .cs-more__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .cs-more__card { display: flex; flex-direction: column; gap: 20px; color: inherit; min-width: 0; }
 .cs-more__img { display: flex; align-items: flex-end; justify-content: center; aspect-ratio: 3 / 2; padding: 0 9%; border-radius: 16px; overflow: hidden; background: var(--tint, var(--line)); }
 .cs-more__img img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; transform-origin: 50% 100%; transition: transform .5s var(--out); }
 .cs-more__card:hover .cs-more__img img { transform: scale(1.04); }
-.cs-more__title { font-family: "PP Frama", system-ui, sans-serif; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.25; }
+.cs-more__title { font-family: "PP Frama", system-ui, sans-serif; font-size: var(--fs-h4); line-height: 1.25; }
 .cs-more__client { color: var(--body); }
 .cs-more__card:hover .cs-more__title { color: var(--cobalt); }
 .cs-more__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6px; border-radius: 16px; }
@@ -833,7 +836,7 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 
 /* Case study: two images side by side; a card can hold a short list */
 .cs-pair > div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
-.cs-card .cs-list { margin: 0; font-size: 16px; color: var(--body); }
+.cs-card .cs-list { margin: 0; font-size: var(--fs-t2); color: var(--body); }
 .cs-section h4 + p { margin-top: 0; }
 .cs-section > h4 { margin-top: 28px; }
 @media (max-width: 760px) { .cs-pair > div { grid-template-columns: 1fr; } }
@@ -875,13 +878,13 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 .cs-point { padding: 24px 0 8px; border-top: 1px solid var(--line); }
 .cs-point .cs-fig { margin: 16px 0 20px; }
 /* A quote in a person's voice, with who said it */
-.cs-quote--voice p { margin: 0 0 10px; font-family: "PP Frama", system-ui, sans-serif; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.4; }
+.cs-quote--voice p { margin: 0 0 10px; font-family: "PP Frama", system-ui, sans-serif; font-size: var(--fs-h3); line-height: 1.35; letter-spacing: -.01em; }
 .cs-quote--voice p::before { content: "“"; } .cs-quote--voice p::after { content: "”"; }
 .cs-quote--voice cite { font-style: italic; font-size: 15px; color: var(--body); }
 /* How might we: the question the work answers */
 .cs-hmw { background: var(--ink); color: var(--paper); padding: 28px; }
-.cs-hmw p { margin: 0; font-family: "PP Frama", system-ui, sans-serif; font-size: clamp(22px, 2vw, 28px); line-height: 1.3; }
-.cs-hmw .cs-hmw__label { font-family: inherit; font-size: 14px; font-style: italic; color: #BDBDB6; margin-bottom: 8px; }
+.cs-hmw p { margin: 0; font-family: "PP Frama", system-ui, sans-serif; font-size: var(--fs-h3); line-height: 1.3; letter-spacing: -.01em; }
+.cs-hmw .cs-hmw__label { font-family: inherit; font-size: var(--fs-t3); font-style: italic; color: #BDBDB6; margin-bottom: 8px; }
 /* Image still to come from Ashley */
 .cs-ph { display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: 18px; border: 1.5px dashed #A3A39C; background: #fff; color: var(--body); font-size: 15px; font-style: italic; text-align: center; padding: 24px; }
 /* Request-to-feature flow diagram, with the missing design step dashed */
@@ -895,12 +898,12 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 .cs-table { margin: 8px 0 24px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff; }
 .cs-table__row { display: grid; grid-template-columns: 1fr 1.3fr 1.3fr; }
 .cs-table__row + .cs-table__row { border-top: 1px solid var(--line); }
-.cs-table__row > span { padding: 16px 18px; font-size: 16px; line-height: 1.5; }
+.cs-table__row > span { padding: 16px 18px; font-size: var(--fs-t2); line-height: 1.5; }
 .cs-table__voice { grid-column: 1 / -1; margin: 0 18px 18px; }
 .cs-table__media { grid-column: 1 / -1; display: block; margin: 0 18px 18px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: zoom-in; }
 .cs-table__media img { display: block; width: 100%; height: auto; }
 .cs-table__head { background: var(--cs-tint, var(--mist)); }
-.cs-table__head > span { font-size: 14px; font-style: italic; color: var(--body); padding-top: 12px; padding-bottom: 12px; }
+.cs-table__head > span { font-size: var(--fs-t3); font-style: italic; color: var(--body); padding-top: 12px; padding-bottom: 12px; }
 @media (max-width: 760px) {
   .cs-table__head { display: none; }
   .cs-table__row { grid-template-columns: 1fr; padding: 8px 0; }
@@ -923,16 +926,16 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 }
 .cs-section > h2 + h3, .cs-section > h2 + .cs-split > div:first-child > h3:first-child {
   margin: 0 0 20px; font-family: "PP Frama", system-ui, sans-serif; font-weight: 400; color: var(--ink);
-  font-size: clamp(30px, 3vw, 44px); line-height: 1.1; letter-spacing: -.01em; text-wrap: balance;
+  font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.01em; text-wrap: balance;
 }
 /* An intro sentence too long to be a heading: large body text instead */
-.cs-section p.cs-lead { font-family: "PP Frama", system-ui, sans-serif; font-size: clamp(21px, 1.8vw, 25px); line-height: 1.4; letter-spacing: -.005em; margin-bottom: 24px; }
+.cs-section p.cs-lead { font-family: "PP Frama", system-ui, sans-serif; font-size: var(--fs-h3); line-height: 1.4; letter-spacing: -.01em; margin-bottom: 24px; }
 
 /* Step numbers (01, 02, 03) sit in a filled circle of the page's pastel tint (Ashley 2026-11-24) */
 .cs-section .cs-step__num {
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
   margin: 0 0 14px !important; background: var(--cs-tint, var(--mist)); color: var(--ink);
-  font-family: "PP Frama", system-ui, sans-serif; font-style: normal; font-size: 16px !important; line-height: 1;
+  font-family: "PP Frama", system-ui, sans-serif; font-style: normal; font-size: var(--fs-t3) !important; line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -993,7 +996,7 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 .cs-bleed .cmp-img { max-height: none; }
 .cs-table__fig { border: 0; border-radius: 0; overflow: visible; cursor: auto; }
 .cs-table__fig a { display: block; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: zoom-in; }
-.cs-table__fig figcaption { margin-top: 8px; font-size: 14px; color: var(--body); }
+.cs-table__fig figcaption { margin-top: 8px; font-size: var(--fs-t3); color: var(--body); }
 
 /* About: LinkedIn recommendations (Ashley 2026-11-25) */
 .recs { margin-top: 96px; padding: 0 var(--pad) 24px; }
@@ -1002,14 +1005,14 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 .recs__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .recs__card { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 28px; border-radius: 22px; background: #fff; border: 1px solid var(--line); }
 .recs__quote { margin: 0; }
-.recs__quote p { margin: 0 0 12px; font-size: 16px; line-height: 1.6; letter-spacing: -.02em; color: var(--ink); }
+.recs__quote p { margin: 0 0 12px; font-size: var(--fs-t2); line-height: 1.6; letter-spacing: -.02em; color: var(--ink); }
 .recs__quote p:first-child::before { content: "“"; } .recs__quote p:last-child::after { content: "”"; }
 .recs__quote p:last-child { margin-bottom: 0; }
 .recs__who { display: flex; align-items: center; gap: 14px; }
-.recs__avatar { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--av); font-family: "PP Frama", system-ui, sans-serif; font-size: 16px; color: var(--ink); }
+.recs__avatar { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--av); font-family: "PP Frama", system-ui, sans-serif; font-size: var(--fs-t3); color: var(--ink); }
 .recs__who > span:last-child { display: flex; flex-direction: column; gap: 2px; }
-.recs__name { font-family: "PP Frama", system-ui, sans-serif; font-weight: 400; font-size: 18px; }
-.recs__role, .recs__rel { font-size: 14px; color: var(--body); }
+.recs__name { font-family: "PP Frama", system-ui, sans-serif; font-weight: 400; font-size: var(--fs-h4); }
+.recs__role, .recs__rel { font-size: var(--fs-t3); color: var(--body); }
 .recs__rel { font-style: italic; }
 .recs__more { display: inline-block; margin-top: 20px; font-size: 15px; color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--cobalt) 40%, transparent); }
 .recs__more:hover { color: var(--ink); }
@@ -1024,5 +1027,34 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 .cs-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; border: 1px solid var(--line); background: #fff; }
 /* About: recommendations line up with My experience (same side inset, gap and heading size) */
 .recs { margin-top: 72px; padding: 0 var(--pad); }
-.recs__h { margin: 0 0 24px; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; letter-spacing: normal; }
+.recs__h { margin: 0 0 24px; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.01em; }
 @media (max-width: 760px) { .recs { margin-top: 48px; padding: 0 6px; } }
+.cs-table strong, .cs-ba__label strong { text-decoration: none; }
+/* Recommendation cards (Ashley 2026-11-30): name and title only; one blue See on LinkedIn button under the heading */
+.recs__who { display: block; }
+.recs__who > span:last-child { gap: 4px; }
+.cta--blue { background: var(--cobalt); }
+.cta--blue::before { background: var(--ink); }
+@media (hover: hover) { .cta--blue:hover { background-color: var(--ink); } }
+.recs__btn { margin: 0 0 28px; }
+.recs__h { margin-bottom: 20px; }
+.cs-card h4 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+/* Section labels (Context, Problem...) hidden on screen (Ashley 2026-11-30): the side menu names the
+   section. Kept for screen readers so the page outline still reads Context > heading. */
+.cs-section > h2 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* All case studies (Ashley 2026-11-30): no divider lines between numbered points */
+.cs-nolines .cs-point { border-top: 0; }  /* numbered sections with an image (.cs-step) keep their line */
+/* Case study spacing (Ashley 2026-11-30): big, even gap between sections; one tight rhythm inside them */
+.cs-nolines .cs-section { padding-bottom: clamp(96px, 13vh, 144px); }
+.cs-nolines .cs-point { padding: 28px 0 0; }
+.cs-nolines .cs-section :is(.cs-fig, .cs-quote, .cs-table, .cs-ba, .cs-box, .cs-cards, .cs-bleed, .cs-hmw) { margin-top: 16px; margin-bottom: 16px; }
+.cs-nolines .cs-section > h2 + h3 { margin-bottom: 16px; }
+.cs-nolines .cs-section p.cs-lead { margin-bottom: 16px; }
+.cs-nolines .cs-section :is(p, .cs-list):not(:last-child) { margin-bottom: 12px; }
+.cs-nolines .cs-section > :last-child, .cs-nolines .cs-point > :last-child { margin-bottom: 0; }
+/* Numbered points without an image (Ashley 2026-11-30): number circle on the left, content in a column beside it */
+.cs-nolines .cs-point { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 20px; align-items: start; }
+.cs-nolines .cs-point > * { grid-column: 2; }
+.cs-nolines .cs-point > .cs-step__num { grid-column: 1; grid-row: 1 / span 30; margin: -8px 0 0 !important; }
+.cs-nolines .cs-point > h4 { margin-bottom: 8px; }
+@media (max-width: 600px) { .cs-nolines .cs-point { grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; } .cs-nolines .cs-point > .cs-step__num { width: 36px; height: 36px; margin-top: -6px !important; } }

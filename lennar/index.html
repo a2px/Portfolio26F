@@ -10,11 +10,11 @@
   <link rel="icon" type="image/svg+xml" href="../images/blob.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png" />
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="../css/style.css?v=20261125035320" />
+  <link rel="stylesheet" href="../css/style.css?v=20261130201854" />
   <!-- The loading screen shows once per visit; later page changes skip it so the tab pill can slide -->
   <script>try{if(sessionStorage.getItem('p26-loaded'))document.documentElement.classList.add('no-loader')}catch(e){}</script>
 </head>
-<body class="cs-page" style="--cs-accent:#BDE173;--cs-tint:#E2F0C2">
+<body class="cs-page cs-nolines" style="--cs-accent:#BDE173;--cs-tint:#E2F0C2">
   <div class="loader" id="loader" role="status" aria-label="Loading">
     <div class="loader__mark"><img class="loader__blob" src="../images/blob.svg" alt="" aria-hidden="true" /><span class="loader__name">Ashley Xie</span></div>
   </div>
@@ -207,7 +207,7 @@
           <h2>Testing</h2>
           <h3>Surprisingly, cap rate was too technical for most users</h3>
           <p>I assumed that not only was the cap rate the most important metric for investors, it was the strongest feature that our marketplace offered over others. I gave the cap rate filter a high visual prominence in the navigation bar. This design included a numeric stepper with high visual weight, positioned as the primary way to filter investment quality. Experienced investors referenced it on forum discussions and competitive platforms like Roofstock show it front and center.</p>
-          <p>At first, I thought the Hotjar data supported this claim. The cap rate filter showed high click activity, but 7 user interviews from Lennar stated that users did not know what it was. It turns out that the click activity was a reflection of a small group of users clicking the numeric stepper repeatedly, not broad adoption. Most investors weren't using it at all.</p>
+          <p>At first, I thought the Hotjar data supported this claim. The cap rate filter showed high click activity, but a report from Lennar’s own interviews with 7 users said most of them did not know what it was. It turns out that the click activity was a reflection of a small group of users clicking the numeric stepper repeatedly, not broad adoption. Most investors weren't using it at all.</p>
           <p>This insight also shifted a change in how we organized our two user groups. While portfolio operators (Group 2) understood cap rate and referenced it repeatedly, individual investors (Group 1) did not think in those terms. More importantly, the latter turned out to be the majority of our user base. I had designed the primary filter for the specialized minority and made it prominent at the expense of the majority's attention.</p>
           <blockquote class="cs-quote"><strong>Post-launch changes.</strong> Cap rate was deprioritized visually and moved lower in the filter panel, given the same visual weight as bed count and bathroom count: useful for those who want it, not foregrounded for those who don't. The lesson: designing for your power user is right until it isn't. When your user base skews more novice than you anticipated, your information hierarchy has to follow the actual distribution, not the assumed one.</blockquote>
           <figure class="cs-fig ">
@@ -231,8 +231,8 @@
           <h2>Reflection</h2>
           <h3>What I'd do differently</h3>
           <ul class="cs-list">
-            <li><strong>User testing with actual investors, not just analysts.</strong> Analyst feedback was valuable: they knew the industry and the investor pain points deeply. But analysts are not our main users. I believe some onboarding friction still exists for that user, and we didn't have the budget or timeline to recruit real investors for testing. Just one round of investor testing before launch would have surfaced issues that the analyst walkthroughs couldn't.</li>
-            <li><strong>Earlier pressure on the legal review.</strong> The rental comps liability concern from Lennar's legal team surfaced in June, two months into design. It required restructuring how financial estimates were presented and adding disclaimers that changed the visual design of the data panel. This should have surfaced in March, during research. The lesson: when designing financial products, loop in legal at the research phase, not the design review phase.</li>
+            <li><strong>User testing with actual investors, not just analysts.</strong> Analyst feedback was valuable: they knew the industry and the investor pain points deeply. But analysts are not our main users. I believe some onboarding friction still exists for that user, and we didn't have the budget or timeline to recruit real investors for my own testing. My only direct investor input was the report from the 7 interviews Lennar ran separately. Just one round of my own investor testing before launch would have surfaced issues that the analyst walkthroughs couldn't.</li>
+            <li><strong>Earlier pressure on the legal review.</strong> The rental comps liability concern from Lennar's legal team surfaced in June, four months into the project. It required restructuring how financial estimates were presented and adding disclaimers that changed the visual design of the data panel. This should have surfaced in March, during research. The lesson: when designing financial products, loop in legal at the research phase, not the design review phase.</li>
             <li><strong>A more rigorous information hierarchy framework for the data panel.</strong> The "what's primary vs. expandable" question was never fully resolved; it was negotiated round by round. I'd build that framework earlier and get alignment on it from analysts, the CTO, and Lennar stakeholders before designing the component, not after.</li>
           </ul>
           <blockquote class="cs-quote"><strong>Version 2 is in development.</strong> Current focus: deeper visual integration with lennar.com and added features such as available property managers and loan options for users.</blockquote>
@@ -262,6 +262,6 @@
     </div>
   </section>
 
-  <script src="../js/main.js?v=20261125035320"></script>
+  <script src="../js/main.js?v=20261130201854"></script>
 </body>
 </html>
