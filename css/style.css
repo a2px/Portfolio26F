@@ -537,7 +537,7 @@ a { color: inherit; text-decoration: none; }
 .exp__blurb { margin: 0 0 24px; font-family: "PP Frama", system-ui, sans-serif; font-weight: 400; font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -.01em; max-width: 16ch; }
 .exp__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .exp__row {
-  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 16px; align-items: baseline;
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 7.5em; gap: 16px; align-items: baseline;
   padding: 22px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-t1);
 }
 a.exp__company {
@@ -1058,3 +1058,12 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 .cs-nolines .cs-point > .cs-step__num { grid-column: 1; grid-row: 1 / span 30; margin: -8px 0 0 !important; }
 .cs-nolines .cs-point > h4 { margin-bottom: 8px; }
 @media (max-width: 600px) { .cs-nolines .cs-point { grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; } .cs-nolines .cs-point > .cs-step__num { width: 36px; height: 36px; margin-top: -6px !important; } }
+
+/* Inline text link in case study copy (matches the About page company links) */
+a.cs-link {
+  color: var(--cobalt); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--cobalt) 40%, transparent);
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+a.cs-link:hover { color: var(--ink); text-decoration-color: var(--ink); }
+a.cs-link:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
