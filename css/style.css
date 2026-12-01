@@ -837,6 +837,10 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 /* Case study: two images side by side; a card can hold a short list */
 .cs-pair > div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
 .cs-card .cs-list { margin: 0; font-size: var(--fs-t2); color: var(--body); }
+.cs-card:has(.cs-card__img) { display: flex; flex-direction: column; }
+.cs-card__img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin-top: auto; border-radius: 12px; }
+.cs-card:has(.cs-card__img) .cs-list { margin-bottom: 20px; }
+.cs-card .cs-list--plain li::before { background: var(--body); width: 4px; height: 4px; left: 3px; top: .75em; }
 .cs-section h4 + p { margin-top: 0; }
 .cs-section > h4 { margin-top: 28px; }
 @media (max-width: 760px) { .cs-pair > div { grid-template-columns: 1fr; } }
@@ -1057,6 +1061,8 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 .cs-nolines .cs-point > * { grid-column: 2; }
 .cs-nolines .cs-point > .cs-step__num { grid-column: 1; grid-row: 1 / span 30; margin: -8px 0 0 !important; }
 .cs-nolines .cs-point > h4 { margin-bottom: 8px; }
+.cs-nolines .cs-point + :not(.cs-point) { margin-top: 28px; }
+.cs-nolines .cs-section > :is(.cs-fig, .cs-cards, .cs-box) + h4 { margin-top: 40px; }
 @media (max-width: 600px) { .cs-nolines .cs-point { grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; } .cs-nolines .cs-point > .cs-step__num { width: 36px; height: 36px; margin-top: -6px !important; } }
 
 /* Inline text link in case study copy (matches the About page company links) */
@@ -1067,3 +1073,16 @@ a.cs-link {
 }
 a.cs-link:hover { color: var(--ink); text-decoration-color: var(--ink); }
 a.cs-link:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+
+/* H4 headings in case studies are bold (faux bold from the Regular cut, like the other bolds) */
+.cs-section h3, .cs-section h4 { font-weight: 700; font-synthesis: weight; }
+.cs-section > h2 + h3, .cs-section > h2 + .cs-split > div:first-child > h3:first-child { font-weight: 400; }
+
+/* Before -> after pair: two framed screenshots with an arrow between, inside one outlined frame */
+.cs-beforeafter { display: grid; grid-template-columns: minmax(0, 1110fr) auto minmax(0, 549fr); align-items: center; gap: 20px;
+  padding: clamp(16px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: 22px; }
+.cs-beforeafter__arrow { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--cs-tint, var(--mist)); color: var(--ink); }
+@media (max-width: 700px) {
+  .cs-beforeafter { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; }
+  .cs-beforeafter__arrow { width: 44px; height: 44px; transform: rotate(90deg); }
+}
