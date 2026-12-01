@@ -729,6 +729,8 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 .cs-split .cs-fig { margin: 0; }
 .cs-fig img { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); background: #fff; }
 .cs-fig figcaption { margin-top: 10px; font-size: var(--fs-t3); line-height: 1.5; color: var(--body); }
+/* Captions stay in the page for screen readers but are not shown. */
+:is(.cs-fig, .cs-bleed, .cs-table__fig) figcaption { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 .cs-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 20px; }
 .cs-card { padding: 22px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
 .cs-card p { margin: 0; font-size: var(--fs-t2); color: var(--body); }
