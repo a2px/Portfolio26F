@@ -690,7 +690,7 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
    Hero: big title left, summary + button right. Then a full-width image, then a sticky list of
    section pills on the left (the current one fills with the card's colour) beside the story. */
 .cs { padding-left: max(clamp(20px, 4.6vw, 64px), (100% - 1400px) / 2); padding-right: max(clamp(20px, 4.6vw, 64px), (100% - 1400px) / 2); }
-.cs-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px 64px; align-items: end; padding-top: clamp(24px, 6vh, 72px); }
+.cs-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px 64px; align-items: end; padding-top: calc(clamp(24px, 6vh, 72px) + 46px); /* + the room the old tag row took */ }
 /* Full-width divider under the intro: the border image reaches past the page margins to both edges of the window (ink overflow, so no sideways scrolling). */
 .cs-hero { padding-bottom: 44px; border-bottom: 1px solid var(--line); border-image: linear-gradient(var(--line), var(--line)) 0 0 1 0 / 0 0 1px 0 / 0 100vw; }
 .cs-hero + .cs-meta { margin-top: 44px; }
@@ -776,7 +776,7 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 }
 @media (max-width: 760px) {
   .cs-meta { grid-template-columns: 1fr; margin: 32px 0 28px; }
-  .cs-hero { padding-bottom: 32px; } .cs-hero + .cs-meta { margin-top: 32px; }
+  .cs-hero { padding-bottom: 32px; padding-top: clamp(24px, 6vh, 72px); } .cs-hero + .cs-meta { margin-top: 32px; } /* phones never showed the tag row */
   .cs-split, .cs-cards, .cs-step, .cs-stats { grid-template-columns: 1fr; }
   .cs-section p, .cs-list, .cs-quote { font-size: 16px; }
 }
