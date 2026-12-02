@@ -1128,3 +1128,8 @@ a.cs-link:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px;
 .cs-section .cs-list:not(:is(.cs-box) *) { color: var(--body); }
 .cs-section :is(p, .cs-list) strong { color: var(--ink); }
 .cs-section :is(.cs-box, .cs-stats > div, .cs-quote--voice, .cs-table__head) :is(p, li, cite, span, .cs-list) { color: var(--ink); }
+
+/* Home intro card: hidden while the web font loads and the photo is sized (main.js lifts this), then
+   the normal open-card fade brings it in. */
+html.intro-wait .strip--intro[data-open] :is(.strip__media, .strip__open) { opacity: 0; transition: none; }
+html.intro-in .strip--intro[data-open] :is(.strip__media, .strip__open) { transition: opacity .35s ease; } /* quick fade, no accordion delay */

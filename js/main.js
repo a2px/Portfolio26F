@@ -151,6 +151,16 @@
     });
   }
   fit();
+  // Reveal the intro card once the real font is in and the photo has its final size (or after 1s).
+  const fontsIn = document.fonts ? document.fonts.ready : Promise.resolve();
+  Promise.race([fontsIn, new Promise((r) => setTimeout(r, 1000))]).then(() => {
+    fit();
+    const root = document.documentElement;
+    if (!root.classList.contains('intro-wait')) return;
+    root.classList.add('intro-in');
+    requestAnimationFrame(() => root.classList.remove('intro-wait'));
+    setTimeout(() => root.classList.remove('intro-in'), 600);
+  });
   if (document.fonts) document.fonts.ready.then(fit);
   window.addEventListener('resize', fit);
 })();

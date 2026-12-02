@@ -10,9 +10,11 @@
   <link rel="icon" type="image/svg+xml" href="images/blob.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/style.css?v=20261202222839" />
+  <link rel="stylesheet" href="css/style.css?v=20261202224006" />
   <!-- The loading screen shows once per visit; later page changes skip it so the tab pill can slide -->
   <script>try{if(sessionStorage.getItem('p26-loaded'))document.documentElement.classList.add('no-loader')}catch(e){}</script>
+  <!-- The intro card stays invisible until the real font is in and its photo is sized (at most ~1s), so nothing jumps -->
+  <script>document.documentElement.classList.add('intro-wait');setTimeout(function(){document.documentElement.classList.remove('intro-wait')},1500)</script>
 </head>
 <body>
   <div class="loader" id="loader" role="status" aria-label="Loading">
@@ -121,6 +123,7 @@
               <ul class="strip__tags">
                 <li class="tag" style="--i:0">B2B</li>
                 <li class="tag" style="--i:1">Live</li>
+                <li class="tag" style="--i:2">SaaS</li>
               </ul>
             </div>
             <div class="strip__content">
@@ -185,6 +188,6 @@
     </section>
   </main>
 
-  <script src="js/main.js?v=20261202222839"></script>
+  <script src="js/main.js?v=20261202224006"></script>
 </body>
 </html>
