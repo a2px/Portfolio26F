@@ -10,7 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="../images/blob.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png" />
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png" />
-  <link rel="stylesheet" href="../css/style.css?v=20261201201438" />
+  <link rel="stylesheet" href="../css/style.css?v=20261202220552" />
   <!-- The loading screen shows once per visit; later page changes skip it so the tab pill can slide -->
   <script>try{if(sessionStorage.getItem('p26-loaded'))document.documentElement.classList.add('no-loader')}catch(e){}</script>
 </head>
@@ -88,23 +88,30 @@
     <section class="recs" aria-labelledby="recs-h">
       <h2 class="recs__h" id="recs-h">My mom says I’m a smart young lady <span class="recs__yue" lang="yue-Hant">(生嚿叉燒好過生你)</span></h2>
       <a class="cta cta--blue recs__btn" href="https://www.linkedin.com/in/ashley-xie/details/recommendations/" target="_blank" rel="noopener noreferrer"><span>See on LinkedIn</span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h14M11 4l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <ul class="recs__list">
+      <div class="recs__carousel" data-carousel>
+        <ul class="recs__list" tabindex="0" aria-label="Recommendations, one at a time">
+        <li class="recs__card">
+          <blockquote class="recs__quote"><p>I work closely with Ashley at Locate Alpha and have watched her grow from creating Figma wireframes to independently shipping features, in less than 18 months. She absorbs new skills and ideas constantly, has a natural instinct for efficient workflows, and is fearless about putting them into real work. Ashley is a resourceful problem solver who makes the whole team faster.</p><p>Ashley will shine on any team. More importantly, the team will shine because of Ashley.</p></blockquote>
+          <div class="recs__who"><span><strong class="recs__name">Rui Lu</strong><span class="recs__role">Head of Product at Locate Alpha</span></span></div>
+        </li>
         <li class="recs__card">
           <blockquote class="recs__quote"><p>It was a pleasure to work with Ashley at Locate Alpha Inc.. I was always impressed by the impact of her work on both ongoing and new projects. Ashley brings an incredible level of creativity and fresh perspective to everything she works on. What stood out to me most was her tireless dedication and deep understanding of the product, not only from design and client perspective, but also from developers side. Ashley’s ability to look at a product from different perspectives clearly had a huge impact on company and projects she worked on. Beyond her professional skills, Ashley is a genuinely friendly and positive person who contributes greatly to the team spirit.</p><p>It was a pleasure to work together. All the best in the next chapter!</p></blockquote>
           <div class="recs__who"><span><strong class="recs__name">Vladyslav Zaichenko</strong><span class="recs__role">Software Developer</span></span></div>
         </li>
         <li class="recs__card">
-          <blockquote class="recs__quote"><p>I work closely with Ashley at Locate Alpha and have watched her grow from creating Figma wireframes to independently shipping features, in less than 18 months. She absorbs new skills and ideas constantly, has a natural instinct for efficient workflows, and is fearless about putting them into real work. Ashley is a resourceful problem solver who makes the whole team faster.</p><p>Ashley will shine on any team. More importantly, the team will shine because of Ashley.</p></blockquote>
-          <div class="recs__who"><span><strong class="recs__name">Rui Lu</strong><span class="recs__role">Designer/Developer</span></span></div>
-        </li>
-        <li class="recs__card">
           <blockquote class="recs__quote"><p>Ashley is a pleasure to work with. She brings energy and professionalism to any team that she joins. As well as quality output. Her attention to detail is unmatched. We would work closely to optimize marketing and product usability. She would always put the client and their experience first. Anyone who partners with Ashley will see firsthand the passion behind her work and benefit greatly.</p></blockquote>
           <div class="recs__who"><span><strong class="recs__name">Jared Alvarado, MBA</strong><span class="recs__role">Enterprise Account Executive</span></span></div>
         </li>
-      </ul>
+        </ul>
+        <div class="recs__nav">
+          <button class="recs__arrow" type="button" data-dir="-1" aria-label="Previous recommendation"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="recs__dots" role="group" aria-label="Choose a recommendation"></div>
+          <button class="recs__arrow" type="button" data-dir="1" aria-label="Next recommendation"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
     </section>
   </main>
 
-  <script src="../js/main.js?v=20261201201438"></script>
+  <script src="../js/main.js?v=20261202220552"></script>
 </body>
 </html>

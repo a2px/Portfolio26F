@@ -120,7 +120,7 @@ a { color: inherit; text-decoration: none; }
 }
 .nav__cta:hover, .menu__cta:hover, .menu__cta:active { background: var(--cta-b); color: var(--ink); }
 .nav__cta:hover .nav__cta-icon, .menu__cta:hover .nav__cta-icon, .menu__cta:active .nav__cta-icon { background: var(--cta-a); color: var(--cta-b); }
-.nav__cta:hover .nav__cta-icon { transform: rotate(45deg); }
+.nav__cta:hover .nav__cta-icon { transform: rotate(45deg); transition: background .25s ease, color .25s ease, transform .45s var(--out) .25s; } /* the arrow turns once the colour swap has finished */
 .nav__cta:focus-visible, .menu__cta:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
 
 /* Phone menu (shown only below 760px) */
@@ -691,11 +691,14 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
    section pills on the left (the current one fills with the card's colour) beside the story. */
 .cs { padding-left: max(clamp(20px, 4.6vw, 64px), (100% - 1400px) / 2); padding-right: max(clamp(20px, 4.6vw, 64px), (100% - 1400px) / 2); }
 .cs-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px 64px; align-items: end; padding-top: clamp(24px, 6vh, 72px); }
+/* Full-width divider under the intro: the border image reaches past the page margins to both edges of the window (ink overflow, so no sideways scrolling). */
+.cs-hero { padding-bottom: 44px; border-bottom: 1px solid var(--line); border-image: linear-gradient(var(--line), var(--line)) 0 0 1 0 / 0 0 1px 0 / 0 100vw; }
+.cs-hero + .cs-meta { margin-top: 44px; }
 .cs-tags { justify-content: flex-start; max-width: none; margin-bottom: 24px; }
 .cs-hero__title { margin: 0; font-family: "PP Frama", system-ui, sans-serif; font-weight: 400; font-size: clamp(44px, 5.6vw, 84px); line-height: .98; letter-spacing: -.015em; text-wrap: balance; }
 .cs-hero__right p { margin: 0 0 24px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--body); max-width: 46ch; }
-.cs-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 48px 0 40px; }
-.cs-meta div { padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+.cs-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 32px; margin: 48px 0 40px; }
+.cs-meta div { padding: 0; } /* plain text columns, no box or outline */
 .cs-meta dt { font-size: var(--fs-t3); font-style: italic; color: var(--body); margin-bottom: 6px; }
 .cs-meta dd { margin: 0; font-size: var(--fs-t2); line-height: 1.45; }
 .cs-bleed { margin: 0; background: var(--cs-tint, var(--mist)); }
@@ -773,6 +776,7 @@ a.play__card:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 6
 }
 @media (max-width: 760px) {
   .cs-meta { grid-template-columns: 1fr; margin: 32px 0 28px; }
+  .cs-hero { padding-bottom: 32px; } .cs-hero + .cs-meta { margin-top: 32px; }
   .cs-split, .cs-cards, .cs-step, .cs-stats { grid-template-columns: 1fr; }
   .cs-section p, .cs-list, .cs-quote { font-size: 16px; }
 }
@@ -1088,3 +1092,39 @@ a.cs-link:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px;
   .cs-beforeafter { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; }
   .cs-beforeafter__arrow { width: 44px; height: 44px; transform: rotate(90deg); }
 }
+
+/* Recommendations carousel: one review centred and fully shown, the others peek in at the sides,
+   faded and slightly smaller. Native scroll-snap does the swiping; main.js tracks which is current. */
+.recs__carousel { --rec-w: min(680px, 62vw); margin: 0 calc(var(--pad) * -1); }
+.recs__carousel .recs__list {
+  position: relative; display: flex; gap: 20px; align-items: flex-start;
+  overflow-x: auto; overflow-y: hidden; transition: height .4s var(--out); scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
+  padding: 8px calc((100% - var(--rec-w)) / 2); scrollbar-width: none;
+}
+.recs__carousel .recs__list::-webkit-scrollbar { display: none; }
+.recs__carousel .recs__list:focus-visible { outline: 2px solid var(--cobalt); outline-offset: -2px; border-radius: 22px; }
+.recs__carousel .recs__card {
+  flex: 0 0 var(--rec-w); scroll-snap-align: center;
+  opacity: .35; transform: scale(.92); transform-origin: 50% 0; cursor: pointer;
+  background: none; /* outline only, no white fill */
+  transition: opacity .35s ease, transform .45s var(--out);
+}
+.recs__carousel .recs__card.is-current { opacity: 1; transform: none; cursor: auto; }
+.recs__nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 20px; }
+.recs__arrow { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; transition: background .2s ease, color .2s ease, opacity .2s ease; }
+.recs__arrow:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.recs__arrow:disabled { opacity: .35; cursor: default; }
+.recs__arrow:focus-visible, .recs__dot:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.recs__dots { display: flex; gap: 8px; }
+.recs__dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--line); cursor: pointer; transition: width .3s var(--out), background .3s ease; }
+.recs__dot[aria-current="true"] { width: 24px; background: var(--ink); }
+@media (max-width: 760px) { .recs__carousel { --rec-w: 82vw; margin: 0 -6px; } .recs__carousel .recs__list { gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .recs__carousel .recs__list { scroll-behavior: auto; } .recs__carousel .recs__card { transition: none; } }
+
+/* Case study paragraphs and lists in the softer body gray so the headings stand out.
+   Anything on a coloured background (call-out boxes, stat tiles, user quotes, table headers) stays
+   near-black for contrast, and the dark How-might-we box keeps its own light text. */
+.cs-section p:not(.cs-lead):not(.cs-step__num):not(.cs-stats__num):not(:is(.cs-hmw, .cs-box, .cs-stats, .cs-quote--voice, .cs-table__head) *),
+.cs-section .cs-list:not(:is(.cs-box) *) { color: var(--body); }
+.cs-section :is(p, .cs-list) strong { color: var(--ink); }
+.cs-section :is(.cs-box, .cs-stats > div, .cs-quote--voice, .cs-table__head) :is(p, li, cite, span, .cs-list) { color: var(--ink); }

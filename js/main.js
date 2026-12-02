@@ -335,3 +335,57 @@
     try { pop(); } catch (_) { /* sound is a nicety; never block the click */ }
   }, { passive: true });
 })();
+
+// Recommendations carousel: the card nearest the centre is the current one (shown fully);
+// arrows, dots, a click on a faded card, or the arrow keys bring another to the centre.
+(function () {
+  const root = document.querySelector('[data-carousel]');
+  if (!root) return;
+  const track = root.querySelector('.recs__list');
+  const cards = [...track.children];
+  const dotsBox = root.querySelector('.recs__dots');
+  const [prev, next] = root.querySelectorAll('.recs__arrow');
+  const dots = cards.map((card, i) => {
+    const d = document.createElement('button');
+    d.type = 'button'; d.className = 'recs__dot';
+    const name = card.querySelector('.recs__name');
+    d.setAttribute('aria-label', 'Show recommendation from ' + (name ? name.textContent : i + 1));
+    d.addEventListener('click', () => go(i));
+    dotsBox.appendChild(d);
+    return d;
+  });
+  let current = -1;
+  function centreOf(card) { return card.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2; }
+  function go(i) { track.scrollTo({ left: centreOf(cards[Math.max(0, Math.min(cards.length - 1, i))]) }); }
+  function update() {
+    const mid = track.scrollLeft;
+    let best = 0, bestD = Infinity;
+    cards.forEach((c, i) => { const d = Math.abs(centreOf(c) - mid); if (d < bestD) { bestD = d; best = i; } });
+    if (best === current) return;
+    current = best;
+    cards.forEach((c, i) => {
+      c.classList.toggle('is-current', i === best);
+      c.setAttribute('aria-hidden', i === best ? 'false' : 'true');
+    });
+    dots.forEach((d, i) => d.setAttribute('aria-current', i === best ? 'true' : 'false'));
+    fit();
+    prev.disabled = best === 0;
+    next.disabled = best === cards.length - 1;
+  }
+  // The row is as tall as the current review, so a long neighbour never leaves a gap under a short one.
+  function fit() { if (current >= 0) track.style.height = (cards[current].offsetHeight + 16) + 'px'; }
+  let raf = 0;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', () => { const keep = current; current = -1; track.style.scrollBehavior = 'auto'; go(keep); track.style.scrollBehavior = ''; update(); fit(); });
+  cards.forEach((c, i) => c.addEventListener('click', () => { if (i !== current) go(i); }));
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+  });
+  // Fonts arriving or the window narrowing reflow the text, so refit whenever a review changes size.
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); cards.forEach((c) => ro.observe(c)); }
+  track.style.scrollBehavior = 'auto'; track.scrollLeft = centreOf(cards[0]); track.style.scrollBehavior = '';
+  update();
+})();
